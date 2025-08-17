@@ -10,6 +10,14 @@ import { ScrollArea } from "./ui/scroll-area";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "./ui/dialog";
+import { createRazorpayOrder } from "@/ai/flows/razorpay-flow";
+import { useToast } from "@/hooks/use-toast";
+
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
 
 function CartItemRow({ item }: { item: CartItem }) {
     const { updateQuantity, removeFromCart } = useCart();
@@ -113,24 +121,67 @@ export function CartSheet({ open, onOpenChange }: { open: boolean, onOpenChange:
 function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onOpenChange: (open: boolean) => void, totalAmount: number }) {
   const router = useRouter();
   const { clearCart } = useCart();
+  const { toast } = useToast();
   const [paymentState, setPaymentState] = useState<'idle' | 'processing' | 'success' | 'failed'>('idle');
 
-  const handlePayment = () => {
+  const handlePayment = async () => {
     setPaymentState('processing');
-    setTimeout(() => {
-        const isSuccess = Math.random() > 0.2; 
-        if (isSuccess) {
-            setPaymentState('success');
-            setTimeout(() => {
-              const orderId = new Date().getTime();
-              clearCart();
-              onOpenChange(false);
-              router.push(`/order/${orderId}`);
-            }, 1500);
-        } else {
-            setPaymentState('failed');
-        }
-    }, 2000);
+    try {
+      const order = await createRazorpayOrder({
+        amount: Math.round(totalAmount * 100), // Amount in paise
+        currency: 'INR',
+      });
+
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Tastebud Transit',
+        description: 'Food Order Payment',
+        order_id: order.id,
+        handler: function (response: any) {
+          setPaymentState('success');
+          setTimeout(() => {
+            const orderId = new Date().getTime();
+            clearCart();
+            onOpenChange(false);
+            router.push(`/order/${orderId}`);
+          }, 1500);
+        },
+        prefill: {
+          name: 'Test User',
+          email: 'test.user@example.com',
+          contact: '9999999999',
+        },
+        notes: {
+          address: 'Test Corporate Address',
+        },
+        theme: {
+          color: '#F56565',
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response: any) {
+        console.error(response.error);
+        toast({
+          variant: 'destructive',
+          title: 'Payment Failed',
+          description: response.error.description,
+        });
+        setPaymentState('failed');
+      });
+      rzp.open();
+      // We don't want to set idle state here, as Razorpay modal is open
+    } catch (error) {
+      console.error('Checkout error:', error);
+       toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not initiate checkout. Please try again.',
+      });
+      setPaymentState('failed');
+    }
   };
   
   const resetState = (isOpen: boolean) => {
@@ -147,7 +198,7 @@ function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onO
           <DialogTitle className="font-headline text-2xl">Checkout</DialogTitle>
           <DialogDescription>
             {paymentState === 'idle' && 'Confirm your payment to place the order.'}
-            {paymentState === 'processing' && 'Processing your payment...'}
+            {paymentState === 'processing' && 'Preparing your order for payment...'}
             {paymentState === 'success' && 'Payment successful! Redirecting...'}
             {paymentState === 'failed' && 'Payment failed. Please try again.'}
           </DialogDescription>
@@ -161,7 +212,7 @@ function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onO
             </div>
             <DialogFooter>
               <Button onClick={handlePayment} className="w-full" size="lg">
-                Pay with Razorpay (Test)
+                Pay with Razorpay
               </Button>
             </DialogFooter>
           </>
