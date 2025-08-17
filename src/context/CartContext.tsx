@@ -64,11 +64,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const { subtotal, tax, discount, total, itemCount } = useMemo(() => {
     const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const taxRate = 0.05; // 5% tax
-    const tax = subtotal * taxRate;
+    const tax = Math.round(subtotal * taxRate);
     const discountThreshold = 1000;
     const discountRate = 0.10; // 10% discount
-    const discount = subtotal > discountThreshold ? subtotal * discountRate : 0;
-    const total = subtotal + tax - discount;
+    const discount = subtotal > discountThreshold ? Math.round(subtotal * discountRate) : 0;
+    const total = Math.round(subtotal + tax - discount);
     const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
     return { subtotal, tax, discount, total, itemCount };
   }, [cartItems]);

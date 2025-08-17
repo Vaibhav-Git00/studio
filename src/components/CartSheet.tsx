@@ -29,7 +29,7 @@ function CartItemRow({ item }: { item: CartItem }) {
             </div>
             <div className="flex-1">
                 <h4 className="font-semibold">{item.name}</h4>
-                <p className="text-sm text-muted-foreground">₹{item.price.toFixed(2)}</p>
+                <p className="text-sm text-muted-foreground">₹{item.price}</p>
                 <div className="mt-2 flex items-center gap-2">
                     <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
                         <Minus className="h-4 w-4" />
@@ -41,7 +41,7 @@ function CartItemRow({ item }: { item: CartItem }) {
                 </div>
             </div>
             <div className="text-right">
-                <p className="font-semibold">₹{(item.price * item.quantity).toFixed(2)}</p>
+                <p className="font-semibold">₹{item.price * item.quantity}</p>
                 <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" onClick={() => removeFromCart(item.id)}>
                     <Trash2 className="h-4 w-4" />
                 </Button>
@@ -77,22 +77,22 @@ export function CartSheet({ open, onOpenChange }: { open: boolean, onOpenChange:
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span>₹{subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Taxes (5%)</span>
-                  <span>₹{tax.toFixed(2)}</span>
+                  <span>₹{tax}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-primary font-semibold">
                     <span>🎉 Yay! 10% discount applied.</span>
-                    <span>-₹{discount.toFixed(2)}</span>
+                    <span>-₹{discount}</span>
                   </div>
                 )}
                 <Separator />
                 <div className="flex justify-between text-base font-bold">
                   <span>Total</span>
-                  <span>₹{total.toFixed(2)}</span>
+                  <span>₹{total}</span>
                 </div>
               </div>
               <SheetFooter className="mt-4">
@@ -208,7 +208,7 @@ function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onO
           <>
             <div className="my-4 text-center">
               <p className="text-muted-foreground">You are paying</p>
-              <p className="text-5xl font-bold font-headline">₹{totalAmount.toFixed(2)}</p>
+              <p className="text-5xl font-bold font-headline">₹{totalAmount}</p>
             </div>
             <DialogFooter>
               <Button onClick={handlePayment} className="w-full" size="lg">

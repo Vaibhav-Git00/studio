@@ -28,7 +28,7 @@ export function FoodItemCard({ item }: { item: FoodItem }) {
         <CardDescription>{item.description}</CardDescription>
       </CardContent>
       <CardFooter className="flex justify-between items-center p-4 pt-0">
-        <p className="text-xl font-bold">₹{item.price.toFixed(2)}</p>
+        <p className="text-xl font-bold">₹{item.price}</p>
         <Button onClick={() => addToCart(item)} size="sm">
           <PlusCircle className="mr-2 h-4 w-4" />
           Add
