@@ -142,7 +142,7 @@ function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onO
         handler: function (response: any) {
           setPaymentState('success');
           setTimeout(() => {
-            const orderId = new Date().getTime();
+            const orderId = response.razorpay_order_id;
             clearCart();
             onOpenChange(false);
             router.push(`/order/${orderId}`);
