@@ -6,7 +6,7 @@ const firebaseConfig = {
   apiKey: "AIzaSyCu1GaoPQjW39amdqItPcT3-hy9xfdf_1A",
   authDomain: "food-delivery-app-f6cb2.firebaseapp.com",
   projectId: "food-delivery-app-f6cb2",
-  storageBucket: "food-delivery-app-f6cb2.appspot.com",
+  storageBucket: "food-delivery-app-f6cb2.firebasestorage.app",
   messagingSenderId: "170893437164",
   appId: "1:170893437164:web:9ea6e66c6ab39e968bddc9",
   measurementId: "G-FPHCKV02RF"
