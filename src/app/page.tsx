@@ -8,16 +8,31 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Utensils } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export default function AuthPage() {
   const router = useRouter();
+  const { login } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
 
-  const handleAuth = (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     // Simulate API call
     setTimeout(() => {
+      login('Test User');
+      router.push("/menu");
+    }, 1000);
+  };
+  
+  const handleSignUp = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    // Simulate API call
+    setTimeout(() => {
+      login(name || 'New User');
       router.push("/menu");
     }, 1000);
   };
@@ -38,7 +53,7 @@ export default function AuthPage() {
           </TabsList>
           <TabsContent value="login">
             <Card>
-              <form onSubmit={handleAuth}>
+              <form onSubmit={handleLogin}>
                 <CardHeader>
                   <CardTitle className="font-headline">Login</CardTitle>
                   <CardDescription>Enter your credentials to access your account.</CardDescription>
@@ -63,7 +78,7 @@ export default function AuthPage() {
           </TabsContent>
           <TabsContent value="signup">
             <Card>
-              <form onSubmit={handleAuth}>
+              <form onSubmit={handleSignUp}>
                 <CardHeader>
                   <CardTitle className="font-headline">Sign Up</CardTitle>
                   <CardDescription>Create an account to start ordering.</CardDescription>
@@ -71,11 +86,11 @@ export default function AuthPage() {
                 <CardContent className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="signup-name">Name</Label>
-                    <Input id="signup-name" placeholder="John Doe" required />
+                    <Input id="signup-name" placeholder="John Doe" required value={name} onChange={(e) => setName(e.target.value)} />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="signup-email">Email</Label>
-                    <Input id="signup-email" type="email" placeholder="m@example.com" required />
+                    <Input id="signup-email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="signup-password">Password</Label>
