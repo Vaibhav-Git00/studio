@@ -3,13 +3,13 @@ import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  "projectId": "tastebud-transit",
-  "appId": "1:635019215352:web:9d71d651ad6b298f5b160d",
-  "storageBucket": "tastebud-transit.firebasestorage.app",
-  "apiKey": "AIzaSyCJyXUh7wvQlIr_ysm8qs_raQu9xzVZrA8",
-  "authDomain": "tastebud-transit.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "635019215352"
+  apiKey: "AIzaSyCu1GaoPQjW39amdqItPcT3-hy9xfdf_1A",
+  authDomain: "food-delivery-app-f6cb2.firebaseapp.com",
+  projectId: "food-delivery-app-f6cb2",
+  storageBucket: "food-delivery-app-f6cb2.appspot.com",
+  messagingSenderId: "170893437164",
+  appId: "1:170893437164:web:9ea6e66c6ab39e968bddc9",
+  measurementId: "G-FPHCKV02RF"
 };
 
 // Initialize Firebase
