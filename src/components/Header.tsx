@@ -14,14 +14,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useRouter } from "next/navigation";
+import { Skeleton } from "./ui/skeleton";
 
 export function Header({ onCartClick }: { onCartClick: () => void }) {
   const { itemCount } = useCart();
-  const { user, logout } = useAuth();
+  const { user, logout, loading } = useAuth();
   const router = useRouter();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     router.push("/");
   };
 
@@ -35,12 +36,14 @@ export function Header({ onCartClick }: { onCartClick: () => void }) {
           </span>
         </Link>
         <div className="flex items-center gap-4">
-          {user ? (
+          {loading ? (
+             <Skeleton className="h-8 w-24" />
+          ) : user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center gap-2">
                   <User className="h-5 w-5" />
-                  <span className="text-sm font-medium">{user.name}</span>
+                  <span className="text-sm font-medium">{user.displayName || user.email}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

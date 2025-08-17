@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "./ui/dialog";
 import { createRazorpayOrder } from "@/ai/flows/razorpay-flow";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/context/AuthContext";
 
 declare global {
   interface Window {
@@ -121,10 +122,20 @@ export function CartSheet({ open, onOpenChange }: { open: boolean, onOpenChange:
 function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onOpenChange: (open: boolean) => void, totalAmount: number }) {
   const router = useRouter();
   const { clearCart } = useCart();
+  const { user } = useAuth();
   const { toast } = useToast();
   const [paymentState, setPaymentState] = useState<'idle' | 'processing' | 'success' | 'failed'>('idle');
 
   const handlePayment = async () => {
+    if (!user) {
+       toast({
+        variant: 'destructive',
+        title: 'Authentication Error',
+        description: 'You must be logged in to proceed to checkout.',
+      });
+      return;
+    }
+    
     setPaymentState('processing');
     try {
       const order = await createRazorpayOrder({
@@ -149,8 +160,8 @@ function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onO
           }, 1500);
         },
         prefill: {
-          name: 'Test User',
-          email: 'test.user@example.com',
+          name: user.displayName || 'Customer',
+          email: user.email,
           contact: '9999999999',
         },
         notes: {
@@ -172,7 +183,6 @@ function CheckoutModal({ open, onOpenChange, totalAmount }: { open: boolean, onO
         setPaymentState('failed');
       });
       rzp.open();
-      // We don't want to set idle state here, as Razorpay modal is open
     } catch (error) {
       console.error('Checkout error:', error);
        toast({
