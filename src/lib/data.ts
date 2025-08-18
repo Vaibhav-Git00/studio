@@ -12,7 +12,7 @@ export const foodItems: FoodItem[] = [
   {
     id: 1,
     name: "Margherita Pizza",
-    image: "https://placehold.co/600x400.png",
+    image: "https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     price: 350,
     category: "Italian",
     description: "Classic delight with 100% real mozzarella cheese",
@@ -21,7 +21,7 @@ export const foodItems: FoodItem[] = [
   {
     id: 2,
     name: "Chicken Burger",
-    image: "https://placehold.co/600x400.png",
+    image: "https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     price: 250,
     category: "American",
     description: "Crispy seasoned chicken breast, topped with melted cheese and piled onto a soft roll.",
@@ -30,7 +30,7 @@ export const foodItems: FoodItem[] = [
   {
     id: 3,
     name: "Veggie Noodles",
-    image: "https://placehold.co/600x400.png",
+    image: "https://images.pexels.com/photos/2456435/pexels-photo-2456435.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     price: 200,
     category: "Asian",
     description: "A delicious and flavorful noodle dish loaded with fresh vegetables.",
@@ -39,7 +39,7 @@ export const foodItems: FoodItem[] = [
   {
     id: 4,
     name: "Chocolate Brownie",
-    image: "https://placehold.co/600x400.png",
+    image: "https://images.pexels.com/photos/3026804/pexels-photo-3026804.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     price: 150,
     category: "Dessert",
     description: "Fudgy and chocolaty brownie, a perfect end to any meal.",
@@ -48,7 +48,7 @@ export const foodItems: FoodItem[] = [
   {
     id: 5,
     name: "Paneer Butter Masala",
-    image: "https://placehold.co/600x400.png",
+    image: "https://images.pexels.com/photos/955137/pexels-photo-955137.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     price: 450,
     category: "Indian",
     description: "A rich & creamy curry made with paneer, spices, onions, tomatoes, and butter.",
@@ -57,7 +57,7 @@ export const foodItems: FoodItem[] = [
   {
     id: 6,
     name: "Caesar Salad",
-    image: "https://placehold.co/600x400.png",
+    image: "https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     price: 280,
     category: "Healthy",
     description: "Fresh romaine lettuce and croutons dressed with lemon juice, olive oil, and Parmesan cheese.",
